@@ -18,7 +18,7 @@ nav a:hover,.text-link:hover,summary:hover{text-decoration:underline}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:46px;background:var(--ink);border:1px solid var(--ink);border-radius:3px;color:white;padding:.6rem 1rem;text-decoration:none;font-size:.9rem;font-weight:650}
 .button:hover{background:#503452;color:white}
 .outline{background:transparent;color:var(--ink)}
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(2rem,6vw,5rem)}
+
 
 h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:0}
 h1{font-size:clamp(3.4rem,6.3vw,7rem);letter-spacing:-.07em}
@@ -49,7 +49,7 @@ footer p{color:#ede2ed;font-size:.85rem}
 .menu{display:block}
 nav{display:none;width:100%;padding-bottom:.5rem}
 nav[data-open]{display:flex}
-.hero{grid-template-columns:1fr}
+
 
 .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -83,12 +83,23 @@ nav a[aria-current]{text-decoration:underline;text-underline-offset:.35rem}
 }
 
 .hero-shell {
-  background: radial-gradient(ellipse at 92% 8%, #54354e, transparent 68%), var(--night);
+  background: linear-gradient(90deg, #19121ff2, #27182cd9 42%, #24142345),
+    var(--night) url("assets/fellowship.webp") center 44% / cover no-repeat;
   color: var(--paper);
 }
 .hero-copy p { color: #e1d3dd; }
-.hero-copy .eyebrow, .hero h1 em, .hero-caption .eyebrow { color: var(--champagne); }
-.hero h1 { font-size: clamp(2.95rem, 6vw, 6.35rem); }
+.hero-copy .eyebrow, .hero h1 em { color: var(--champagne); }
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: clamp(410px, 62vw, 680px);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+.hero h1 { font-size: clamp(2.65rem, 6.4vw, 6.5rem); }
+.hero .actions { margin-top: 1.5rem; }
+.hero .text-link { border: 1px solid #ddc7d8; border-radius: 3px; padding: .65rem 1rem; }
+.welcome { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: end; }
+.welcome > p { max-width: 44ch; margin: 0; }
 .hero .button, .header .outline {
   border-color: var(--champagne);
   background: var(--champagne);
@@ -96,7 +107,7 @@ nav a[aria-current]{text-decoration:underline;text-underline-offset:.35rem}
 }
 .hero .button:hover, .header .outline:hover { background: #ffe5b3; }
 .header .menu { border-color: #a48c9c; }
-.hero-feature, .sermon-tile {
+.sermon-tile {
   min-width: 0;
   overflow: hidden;
   border: 1px solid #70596b;
@@ -104,32 +115,19 @@ nav a[aria-current]{text-decoration:underline;text-underline-offset:.35rem}
   background: var(--night);
   color: var(--paper);
 }
-.hero-feature { box-shadow: 0 22px 55px #110c18aa; }
+
 .sermon-link { display: block; text-decoration: none; }
 .sermon-link:focus-visible { outline-offset: -4px; outline-color: var(--champagne); }
 .sermon-link:hover h2, .sermon-link:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
 .sermon-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.hero-caption, .tile-caption, .spotlight-copy {
+.tile-caption, .spotlight-copy {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
 }
-.hero-caption, .tile-caption { padding: clamp(.9rem, 2.5vw, 1.6rem); }
-.hero-caption h2 { font-size: clamp(1.35rem, 2.7vw, 2.55rem); }
-.hero-caption .eyebrow { margin-bottom: .4rem; }
-.play {
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  aspect-ratio: 1;
-  flex: none;
-  border: 1px solid var(--champagne);
-  border-radius: 50%;
-  color: var(--champagne);
-  font-size: .9rem;
-}
-.sermon-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.tile-caption { padding: clamp(.9rem, 2.5vw, 1.6rem); }
+.sermon-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .tile-caption span { color: var(--champagne); }
 .study-heading { background: linear-gradient(120deg, var(--night), #4a3147); }
 @media (max-width: 600px) {
@@ -137,21 +135,6 @@ nav a[aria-current]{text-decoration:underline;text-underline-offset:.35rem}
   .sermon-shelf { grid-template-columns: 1fr; }
 }
 
-.visit-bar {
-  background: #f4e4c5;
-  border-bottom: 1px solid #dbc49e;
-  padding-block: 1.35rem;
-}
-.visit-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 1.5rem;
-}
-.visit-grid .eyebrow { margin-bottom: .35rem; }
-.visit-grid h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); }
-.visit-grid > .text-link { padding-block: .45rem; }
-.visit-grid details p { margin-bottom: 0; }
 .weekly-grid { align-items: center; padding-block: clamp(2.25rem, 6vw, 5rem); }
 .study-feature .button { margin-top: .45rem; }
 .scripture {
@@ -168,5 +151,9 @@ nav a[aria-current]{text-decoration:underline;text-underline-offset:.35rem}
 .scripture cite { color: var(--gold); font-size: .85rem; font-style: normal; }
 .media-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.3rem; }
 @media (max-width: 700px) {
-  .visit-grid { grid-template-columns: 1fr; gap: .4rem; }
+   .welcome { grid-template-columns: 1fr; gap: 1rem; }
+  .hero-shell {
+    background-image: linear-gradient(90deg, #19121ff5, #27182cc4), url("assets/fellowship.webp");
+    background-position: center, 60% center;
+  }
 }
