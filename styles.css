@@ -30,7 +30,6 @@ p{margin:.75rem 0;color:var(--muted)}
 .eyebrow{color:var(--gold);font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.15em;margin:0 0 .85rem}
 .weekly,.community{background:var(--soft);border-block:1px solid var(--line)}
 .weekly-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-block:2.3rem}
-.weekly-grid article+article{border-left:1px solid var(--line);padding-left:2rem}
 .demo{margin-left:.5rem;padding:.1rem .45rem;border:1px solid currentColor;border-radius:4px}
 summary{font-weight:650;padding-block:.45rem}
 .section{padding-block:clamp(2.5rem,6vw,5rem)}
@@ -57,11 +56,9 @@ nav[data-open]{display:flex}
 }
 @media (max-width:535px){
 .weekly-grid,.cards{grid-template-columns:1fr}
-.weekly-grid article+article{border-left:0;border-top:1px solid var(--line);padding:1.5rem 0 0}
 .footer{align-items:flex-start;flex-direction:column;gap:.4rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.feature-link{display:inline-block;margin-top:.35rem}
 .spotlight{padding-bottom:0}
 .archive{margin-top:clamp(2rem,5vw,4rem);border-top:1px solid var(--line)}
 nav a[aria-current]{text-decoration:underline;text-underline-offset:.35rem}
@@ -138,4 +135,38 @@ nav a[aria-current]{text-decoration:underline;text-underline-offset:.35rem}
 @media (max-width: 600px) {
   .spotlight-copy { align-items: flex-start; flex-direction: column; }
   .sermon-shelf { grid-template-columns: 1fr; }
+}
+
+.visit-bar {
+  background: #f4e4c5;
+  border-bottom: 1px solid #dbc49e;
+  padding-block: 1.35rem;
+}
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+.visit-grid .eyebrow { margin-bottom: .35rem; }
+.visit-grid h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); }
+.visit-grid > .text-link { padding-block: .45rem; }
+.visit-grid details p { margin-bottom: 0; }
+.weekly-grid { align-items: center; padding-block: clamp(2.25rem, 6vw, 5rem); }
+.study-feature .button { margin-top: .45rem; }
+.scripture {
+  margin: 0;
+  padding: clamp(1.3rem, 4vw, 3rem);
+  border-left: 1px solid #aa7b42;
+  background: var(--paper);
+}
+.scripture p {
+  margin: 0 0 .6rem;
+  color: var(--ink);
+  font: italic clamp(1.6rem, 3.9vw, 3.2rem)/1.16 Georgia, serif;
+}
+.scripture cite { color: var(--gold); font-size: .85rem; font-style: normal; }
+.media-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.3rem; }
+@media (max-width: 700px) {
+  .visit-grid { grid-template-columns: 1fr; gap: .4rem; }
 }
