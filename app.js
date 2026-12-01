@@ -66,6 +66,19 @@ function setupArchive(form) {
       study.textContent = "Open the companion study →";
       article.append(study);
     }
+    const materials = document.createElement("details");
+    const label = document.createElement("summary");
+    label.textContent = "Notes and transcript";
+    const notes = document.createElement("ul");
+    for (const note of sermon.notes ?? []) {
+      const item = document.createElement("li");
+      item.textContent = note;
+      notes.append(item);
+    }
+    const transcript = document.createElement("p");
+    transcript.textContent = sermon.transcript ?? "An approved transcript is unavailable for this sample entry.";
+    materials.append(label, notes, transcript);
+    article.append(materials);
     return article;
   }
   const initialFilters = new URLSearchParams(location.search);

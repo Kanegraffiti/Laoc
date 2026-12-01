@@ -390,3 +390,23 @@ footer { background: var(--night); border-top: 1px solid #f4d29945; }
   .hero-visual::after { background: linear-gradient(0deg, #211323fc, #2d1623df 52%, #5f27294d); }
   .quick-links { justify-content: flex-start; }
 }
+
+.life-layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.life-content > section {
+  padding-block: clamp(1.3rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.life-content > section:first-child { padding-top: 0; }
+.life-content > section > h3 { margin-top: 1.4rem; }
+.life-list dt { font-weight: 750; }
+.life-list dd { margin: .15rem 0 .9rem; color: var(--muted); }
+.life-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 670px) {
+  .life-layout, .life-cards { grid-template-columns: 1fr; }
+}
+.church-focus { margin-top: .65rem; }

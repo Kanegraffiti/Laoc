@@ -13,4 +13,20 @@ Run `python3 -m http.server 8000` from the repository root and open http://local
 
 The service details, follow-up contact, and original church media require LAOC approval. The study and sermon archive use illustrative content. The site uses crops of the LAOC channel logo and sermon artwork from supplied YouTube screenshots. The featured sermons link to searches within the church channel. Sermon records live in `sermons.js` and use ISO service dates.
 
-The next release needs approved church copy and media, sermon detail pages and podcast/video links, editorial publishing, announcements and replays, outreach and projects, newsletter and follow-up integrations, a purchase catalog, quizzes, and dedicated children and youth pages. Anonymous youth submissions and Church Answers require a moderated backend before accepting questions.
+## Original brief status
+
+| Section | Implemented | Needed for launch |
+| --- | --- | --- |
+| A. Current focus | Weekly study and routes for seasonal focus and projects | Approved word for the year or season and current project details |
+| B. Start Here | Salvation introduction, beginner reading guide, FAQs, and two draft book recommendations | Approved recommendations and follow-up contact |
+| C. Spotlight | LAOC YouTube artwork and church updates routes | Confirmed latest sermon, songs and announcements, podcast feeds, and email signup provider |
+| D. Ministry and outreach | Timeline, updates, and participation and support sections | Ministry history, recent updates, and live contacts or forms |
+| E. Special projects | Project update section | Project entries and participation contacts or forms |
+| F. Archive | Search and filters, sample summaries and notes, transcript display | Original dates and teacher credits, approved notes and transcripts, direct podcast links, and YouTube embeds |
+| G. Catalog | Books and audio sections | Products, prices, and approved ordering or checkout |
+| H. Games and trivia | Scored study quiz and general Bible trivia | Approved question banks for additional series |
+| I. Children | Sample John 15 lesson, parent activity, and interactive question | Approved monthly resources and an expanded age-appropriate activity bank |
+| J. Youth | Sample John 15 lesson, study quiz, and Church Answers example | Approved lessons and games, anonymous and named submissions, moderation, and published responses |
+| K. Announcements and replays | Announcements and banns board, link to past streams | Approved announcements and banns, and direct replay links or embeds |
+
+This revision is a static site. Live forms need approved destinations. Youth Q&A needs a moderated workflow before collecting submissions. The rollout still needs editorial approval, content migration, and end-to-end QA. Offline apps, special-event livestreaming, curated playlists, and separate Bible-study feeds are future phases.
