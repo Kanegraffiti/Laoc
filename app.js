@@ -66,6 +66,30 @@ function setupArchive(form) {
       study.textContent = "Open the companion study →";
       article.append(study);
     }
+    for (const source of sermon.links ?? []) {
+      const link = document.createElement("a");
+      link.className = "text-link sermon-platform";
+      if (!URL.canParse(source.url) || new URL(source.url).protocol !== "https:") continue;
+      link.href = source.url;
+      link.textContent = source.label;
+      article.append(link);
+    }
+    if (/^[A-Za-z0-9_-]{11}$/.test(sermon.youtubeId ?? "")) {
+      const watch = document.createElement("details");
+      const watchLabel = document.createElement("summary");
+      watchLabel.textContent = "Watch sermon";
+      watch.append(watchLabel);
+      watch.addEventListener("toggle", () => {
+        if (!watch.open || watch.querySelector("iframe")) return;
+        const player = document.createElement("iframe");
+        player.className = "sermon-player";
+        player.src = `https://www.youtube-nocookie.com/embed/${sermon.youtubeId}`;
+        player.title = sermon.title;
+        player.allowFullscreen = true;
+        watch.append(player);
+      });
+      article.append(watch);
+    }
     const materials = document.createElement("details");
     const label = document.createElement("summary");
     label.textContent = "Notes and transcript";
